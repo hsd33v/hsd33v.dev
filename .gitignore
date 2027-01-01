@@ -1,5 +1,7 @@
 node_modules/
 .DS_Store
 *.md
+!README.md
+!README.es.md
 referencias/
 recursos/ojo-3d/
