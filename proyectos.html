@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es" data-tema="mixto" data-ojos="globo">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Proyectos · hsd33v</title>
+    <meta name="description" content="Proyectos de Hugo (hsd33v), desarrollador web." />
+    <meta name="theme-color" content="#050805" />
+    <link rel="canonical" href="https://hsd33v.dev/proyectos.html" />
+    <!-- Redes -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="hsd33v.dev" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:url" content="https://hsd33v.dev/proyectos.html" />
+    <meta property="og:title" content="Proyectos · hsd33v" />
+    <meta property="og:description" content="Proyectos de Hugo (hsd33v), desarrollador web." />
+    <meta property="og:image" content="https://hsd33v.dev/assets/img/compartir/portada.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="El cubo de líneas verdes con el ojo 3D de hsd33v.dev" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="assets/fonts/IBM-Plex-Mono/woff2/IBMPlexMono-Medium.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png" />
+    <link rel="apple-touch-icon" href="assets/img/favicon-180.png" />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <!-- Precarga del 3D -->
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" crossorigin />
+    <script>
+      // data-ojos: iris, sin-globo o globo
+      (function () {
+        var ojos = new URLSearchParams(location.search).get("ojos") || document.documentElement.dataset.ojos;
+        var link = document.createElement("link");
+        link.rel = "preload";
+        link.as = "fetch";
+        link.crossOrigin = "";
+        link.href = "assets/models/" + (ojos === "globo" ? "ojo-hero.glb" : "ojo-iris.glb");
+        document.head.append(link);
+      })();
+    </script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body data-pagina="proyectos">
+    <div id="canal" aria-hidden="true" data-esperar><canvas></canvas></div>
+
+    <header class="brand luz-naranja">
+      <a href="./">hsd33v</a> <span>// web_dev</span>
+    </header>
+    <main>
+    <section id="escena" aria-labelledby="titulo">
+      <canvas role="img" aria-label="Ocho ojos de distintos tamaños flotan sobre un suelo de rejilla verde y siguen el cursor"></canvas>
+      <h1 id="titulo" class="page-title"><span>01</span> // PROYECTOS</h1>
+      <!-- Ojos con teclado -->
+      <a class="ojo-enlace" href="vitalead.html" data-ojo="vitalead" aria-label="Ver Vitalead" hidden></a>
+      <a class="ojo-enlace" href="crushers.html" data-ojo="crushers" aria-label="Ver Crushers" hidden></a>
+    </section>
+
+    <!-- Ventanas de proyecto -->
+    <section class="desplegable popup-proyecto" data-popup-proyecto="vitalead" aria-labelledby="t-vitalead" hidden>
+      <h2 id="t-vitalead"><span>01</span> // VITALEAD</h2>
+      <p class="popup-stack">WordPress · WooCommerce · PHP · Tailwind · JS</p>
+      <p class="pista">CLICK THE EYE</p>
+      <a class="mas" href="vitalead.html" aria-label="Ver Vitalead">+</a>
+    </section>
+    <section class="desplegable popup-proyecto" data-popup-proyecto="crushers" aria-labelledby="t-crushers" hidden>
+      <h2 id="t-crushers"><span>02</span> // CRUSHERS</h2>
+      <p class="popup-stack">WordPress · WooCommerce · PHP · Tailwind · GSAP</p>
+      <p class="pista">CLICK THE EYE</p>
+      <a class="mas" href="crushers.html" aria-label="Ver Crushers">+</a>
+    </section>
+    </main>
+
+    <nav class="pill" aria-label="Menú">
+      <a href="./" data-pagina="inicio">Inicio</a>
+      <a href="proyectos.html" data-pagina="proyectos">Proyectos</a>
+      <a href="sobre-mi.html" data-pagina="sobre-mi">Sobre mí</a>
+      <button type="button" data-panel="stack" aria-expanded="false" aria-controls="panel-stack">Stack</button>
+      <button type="button" data-panel="contacto" aria-expanded="false" aria-controls="panel-contacto">Contacto</button>
+    </nav>
+
+    <div id="error" role="alert" hidden></div>
+    <script>
+      // Avisa si el módulo no arranca
+      window.showEyeError = function (html) {
+        var box = document.getElementById("error");
+        box.innerHTML = html;
+        box.hidden = false;
+      };
+      if (location.protocol === "file:") {
+        showEyeError(
+          "Esta página no funciona abriendo el archivo con doble clic. " +
+            "En la carpeta <code>hsd33v</code> ejecuta <code>npx serve .</code> y abre la dirección que te dé.",
+        );
+      } else {
+        setTimeout(function () {
+          if (!window.__eyeBooted) {
+            window.__bootErrorShown = true;
+            showEyeError(
+              "No se pudo iniciar la escena 3D: hace falta conexión a internet para cargar " +
+                "Three.js (jsdelivr) y un navegador con WebGL.",
+            );
+          }
+        }, 8000);
+      }
+    </script>
+    <script type="module" src="assets/js/site/canal.js"></script>
+    <script type="module" src="assets/js/site/paneles.js"></script>
+    <script type="module" src="assets/js/site/nav.js"></script>
+    <script type="module" src="assets/js/site/i18n.js"></script>
+    <script type="module" src="assets/js/site/titulos.js"></script>
+    <script type="module" src="assets/js/site/loadLetter.js"></script>
+    <script type="module" src="assets/js/proyectos-main.js"></script>
+  </body>
+</html>

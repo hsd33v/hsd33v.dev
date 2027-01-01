@@ -1,0 +1,23 @@
+AddType model/gltf-binary .glb
+AddType font/woff2 .woff2
+AddType image/webp .webp
+
+<IfModule mod_deflate.c>
+  <IfModule mod_filter.c>
+    AddOutputFilterByType DEFLATE text/css text/javascript application/javascript application/x-javascript model/gltf-binary
+  </IfModule>
+</IfModule>
+
+# CSS y JS se comprueban en cada visita
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 0 seconds"
+  ExpiresByType text/javascript "access plus 0 seconds"
+  ExpiresByType application/javascript "access plus 0 seconds"
+  ExpiresByType application/x-javascript "access plus 0 seconds"
+  ExpiresByType model/gltf-binary "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>

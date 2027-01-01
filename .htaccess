@@ -1,0 +1,33 @@
+# Lo heredan las otras webs de public_html
+
+Options -Indexes
+ErrorDocument 404 /404.html
+
+RewriteEngine On
+
+# Excluye los subdominios
+RewriteCond %{HTTP_HOST} !^www\. [NC]
+RewriteCond %{HTTP_HOST} \.hsd33v\.dev$ [NC]
+RewriteRule ^ - [L]
+
+# Sin www (https ya lo pone Hostinger)
+RewriteCond %{HTTP_HOST} ^www\.hsd33v\.dev$ [NC]
+RewriteRule ^ https://hsd33v.dev%{REQUEST_URI} [L,R=301]
+
+# Archivos de desarrollo
+RewriteRule ^(tests|recursos|referencias|node_modules)(/|$) - [F]
+RewriteRule ^(package(-lock)?\.json|[^/]+\.md)$ - [F]
+RewriteRule (^|/)\.(?!well-known(/|$)) - [F]
+
+# Direcciones sin .html
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^([^/.]+)$ $1.html [L]
+
+# HTML sin caché
+<IfModule mod_expires.c>
+  <FilesMatch "^(index|proyectos|sobre-mi|vitalead|crushers|404)\.html$">
+    ExpiresActive On
+    ExpiresDefault "access plus 0 seconds"
+  </FilesMatch>
+</IfModule>

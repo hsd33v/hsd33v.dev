@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es" data-tema="mixto" data-niebla="no" data-resplandor="fijo">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>hsd33v · Desarrollo web</title>
+    <meta name="description" content="Portfolio de Hugo (hsd33v), desarrollador web." />
+    <meta name="theme-color" content="#050805" />
+    <link rel="canonical" href="https://hsd33v.dev/" />
+    <!-- Redes -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="hsd33v.dev" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:url" content="https://hsd33v.dev/" />
+    <meta property="og:title" content="hsd33v · Desarrollo web" />
+    <meta property="og:description" content="Portfolio de Hugo (hsd33v), desarrollador web." />
+    <meta property="og:image" content="https://hsd33v.dev/assets/img/compartir/portada.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="El cubo de líneas verdes con el ojo 3D de hsd33v.dev" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="assets/fonts/IBM-Plex-Mono/woff2/IBMPlexMono-Medium.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png" />
+    <link rel="apple-touch-icon" href="assets/img/favicon-180.png" />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <!-- Precarga del 3D -->
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" crossorigin />
+    <link rel="preload" href="assets/models/ojo-hero.glb" as="fetch" crossorigin />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body data-pagina="inicio">
+    <div id="canal" aria-hidden="true" data-esperar><canvas></canvas></div>
+
+    <header class="brand luz-naranja">
+      <a href="./">hsd33v</a> <span>// web_dev</span>
+    </header>
+
+    <section id="hero" aria-label="Presentación">
+      <canvas aria-label="Un ojo dentro de un cubo de líneas verdes que sigue el cursor"></canvas>
+    </section>
+
+    <nav class="pill" aria-label="Menú">
+      <a href="./" data-pagina="inicio">Inicio</a>
+      <a href="proyectos.html" data-pagina="proyectos">Proyectos</a>
+      <a href="sobre-mi.html" data-pagina="sobre-mi">Sobre mí</a>
+      <button type="button" data-panel="stack" aria-expanded="false" aria-controls="panel-stack">Stack</button>
+      <button type="button" data-panel="contacto" aria-expanded="false" aria-controls="panel-contacto">Contacto</button>
+    </nav>
+
+    <div id="error" role="alert" hidden></div>
+    <script>
+      // Avisa si el módulo no arranca
+      window.showEyeError = function (html) {
+        var box = document.getElementById("error");
+        box.innerHTML = html;
+        box.hidden = false;
+      };
+      if (location.protocol === "file:") {
+        showEyeError(
+          "Esta página no funciona abriendo el archivo con doble clic. " +
+            "En la carpeta <code>hsd33v</code> ejecuta <code>npx serve .</code> y abre la dirección que te dé.",
+        );
+      } else {
+        setTimeout(function () {
+          if (!window.__eyeBooted) {
+            window.__bootErrorShown = true;
+            showEyeError(
+              "No se pudo iniciar la escena 3D: hace falta conexión a internet para cargar " +
+                "Three.js (jsdelivr) y un navegador con WebGL.",
+            );
+          }
+        }, 8000);
+      }
+    </script>
+    <script type="module" src="assets/js/site/canal.js"></script>
+    <script type="module" src="assets/js/site/paneles.js"></script>
+    <script type="module" src="assets/js/site/nav.js"></script>
+    <script type="module" src="assets/js/site/i18n.js"></script>
+    <script type="module" src="assets/js/site/titulos.js"></script>
+    <script type="module" src="assets/js/site/loadLetter.js"></script>
+    <script type="module" src="assets/js/main.js"></script>
+  </body>
+</html>
